@@ -108,7 +108,7 @@ python -m venv venv
 For Windows:
 
 ```bash
-venv\Scripts\activate
+.\venv\Scripts\Activate.ps1
 ```
 
 ### Step 5: Install the Required Libraries
