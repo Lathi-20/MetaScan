@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaScan – Digital Image Forensics & Privacy Analyzer</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<!-- TOP NAVIGATION -->
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="#dashboard" class="brand" id="brand-home">
+            <span class="brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <path d="M16 2.5L27 6.8V15.2C27 22.1 22.3 27.9 16 29.5C9.7 27.9 5 22.1 5 15.2V6.8L16 2.5Z"
+                        stroke="#38bdf8" stroke-width="2"
+                        fill="rgba(14,165,233,0.12)"/>
+                    <circle cx="15" cy="15" r="4.5" stroke="#38bdf8" stroke-width="1.8"/>
+                    <path d="M18.5 18.5L22 22" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </span>
+
+            <span class="brand-text">
+                <span class="brand-name">MetaScan</span>
+                <span class="brand-sub">Image Forensics & Privacy</span>
+            </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+            <button type="button" class="nav-btn active" data-nav="dashboard" id="nav-dashboard">Dashboard</button>
+            <button type="button" class="nav-btn" data-nav="analyze" id="nav-analyze">Analyze Image</button>
+            <button type="button" class="nav-btn" data-nav="reports" id="nav-reports">Reports</button>
+            <button type="button" class="nav-btn" data-nav="about" id="nav-about">About</button>
+        </nav>
+
+    </div>
+</header>
+
+
+<main class="main-container">
+
+    <!-- GLOBAL NOTIFICATION -->
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite">
+        <span id="status-banner-text"></span>
+        <button type="button" id="status-banner-close" class="banner-close">&times;</button>
+    </div>
+
+
+    <!-- DASHBOARD / WORKSPACE -->
+    <section id="view-workspace" class="view-section active">
+
+        <!-- DASHBOARD HEADER -->
+        <section id="dashboard-section" class="dashboard-header">
+
+            <div class="hero-row">
+                <div>
+                    <span class="eyebrow">DIGITAL IMAGE FORENSICS CONSOLE</span>
+
+                    <h1>MetaScan Security & Metadata Workbench</h1>
+
+                    <p class="hero-desc">
+                        Inspect embedded EXIF telemetry, detect exposed GPS coordinates,
+                        verify byte-level SHA-256 integrity, and evaluate privacy exposure
+                        before sharing images.
+                    </p>
+                </div>
+
+                <div class="hero-actions">
+                    <button type="button" id="hero-upload-cta" class="btn btn-primary">
+                        Analyze New Image
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Images Analyzed</span>
+                        <span class="stat-badge">Session</span>
+                    </div>
+                    <div class="stat-value" id="stat-images-analyzed">0</div>
+                    <p class="stat-foot">Validated raster files inspected</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Privacy Risks Found</span>
+                        <span class="stat-badge stat-badge-warn">Flags</span>
+                    </div>
+                    <div class="stat-value" id="stat-privacy-risks">0</div>
+                    <p class="stat-foot">Metadata exposure indicators detected</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Files Hashed</span>
+                        <span class="stat-badge stat-badge-cyan">SHA-256</span>
+                    </div>
+                    <div class="stat-value" id="stat-files-hashed">0</div>
+                    <p class="stat-foot">Cryptographic digests computed</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Forensic Checks</span>
+                        <span class="stat-badge">Engine</span>
+                    </div>
+                    <div class="stat-value" id="stat-forensic-checks">0</div>
+                    <p class="stat-foot">Metadata & format checks evaluated</p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- IMAGE UPLOAD & INSPECTION -->
+        <section id="analyze-section" class="card upload-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>Image Upload & Inspection</h2>
+                    <p class="card-subtitle">
+                        Upload an image (up to 10 MB) to extract EXIF metadata,
+                        compute SHA-256, and assess privacy exposure.
+                    </p>
+                </div>
+
+                <span class="pill-info">
+                    JPG • JPEG • PNG • WEBP • TIFF • BMP • GIF
+                </span>
+            </div>
+
+
+            <div id="drop-zone" class="drop-zone" tabindex="0" role="button"
+                 aria-label="Drop an image here or browse files">
+
+                <input type="file" id="image-input"
+                    accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp,.gif,image/*" hidden>
+
+                <div class="drop-icon">
+                    <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                        <rect x="6" y="10" width="36" height="28" rx="4"
+                            stroke="#38bdf8" stroke-width="2"
+                            fill="rgba(56,189,248,0.08)"/>
+                        <circle cx="17" cy="20" r="3" stroke="#22d3ee" stroke-width="2"/>
+                        <path d="M10 34L19 25L25 31L31 24L38 34"
+                            stroke="#38bdf8" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <p class="drop-title">Drag & drop an image file here</p>
+                <p class="drop-subtitle">
+                    or click to select from your device (Maximum size: 10 MB)
+                </p>
+
+                <button type="button" id="browse-btn" class="btn btn-secondary">
+                    Browse Files
+                </button>
+
+            </div>
+
+
+            <!-- IMAGE PREVIEW -->
+            <div id="preview-panel" class="preview-panel hidden">
+
+                <div class="preview-media">
+                    <img id="image-preview" src="" alt="Selected image preview">
+                </div>
+
+                <div class="preview-details">
+
+                    <div class="preview-meta-grid">
+
+                        <div class="meta-item">
+                            <span class="meta-label">Selected Filename</span>
+                            <span class="meta-val mono" id="preview-filename">—</span>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">File Size</span>
+                            <span class="meta-val" id="preview-filesize">—</span>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">Image Dimensions</span>
+                            <span class="meta-val" id="preview-dimensions">Reading...</span>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">Validation Status</span>
+                            <span class="meta-val status-ready" id="preview-status">
+                                Ready for forensic scan
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="preview-actions">
+
+                        <button type="button" id="analyze-btn" class="btn btn-primary">
+                            <span id="analyze-spinner" class="spinner hidden"></span>
+                            <span id="analyze-btn-text">Analyze Image</span>
+                        </button>
+
+                        <button type="button" id="remove-image-btn" class="btn btn-danger-outline">
+                            Remove Image
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- NEW: SHA-256 HASH GENERATOR -->
+        <section id="hash-generator-section" class="card upload-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>SHA-256 Hash Generator</h2>
+                    <p class="card-subtitle">
+                        Generate a unique cryptographic fingerprint for your image.
+                        Every generated hash is automatically saved in your history.
+                    </p>
+                </div>
+
+                <span class="pill-info">SHA-256</span>
+            </div>
+
+
+            <div class="hash-generator-content">
+
+                <div class="input-group">
+                    <label for="hash-image-input">Select Image File</label>
+
+                    <input
+                        type="file"
+                        id="hash-image-input"
+                        name="image"
+                        accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp,.gif,image/*"
+                        class="file-input-styled"
+                    >
+                </div>
+
+                <div class="preview-actions">
+                    <button type="button" id="generate-hash-btn" class="btn btn-primary">
+                        Generate SHA-256 Hash
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- GENERATED HASH RESULT -->
+            <div id="generated-hash-result" class="hash-display-box hidden">
+
+                <span class="hash-label">Generated SHA-256 Hash (64 Characters)</span>
+
+                <code id="generated-hash-value" class="hash-code">—</code>
+
+                <div class="preview-actions">
+                    <button type="button" id="copy-generated-hash-btn" class="btn btn-secondary">
+                        Copy Hash
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- GENERATOR MESSAGE -->
+            <div id="hash-generator-message" class="disclaimer-box hidden"
+                 role="status" aria-live="polite">
+            </div>
+
+        </section>
+
+
+        <!-- NEW: COMPARE SHA-256 HASHES -->
+        <section id="hash-compare-section" class="card upload-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>Compare SHA-256 Hashes</h2>
+                    <p class="card-subtitle">
+                        Upload two images to calculate their SHA-256 hashes and verify
+                        whether both files are byte-for-byte identical.
+                    </p>
+                </div>
+
+                <span class="pill-info">SHA-256 COMPARE</span>
+            </div>
+
+
+            <div class="hash-compare-grid">
+
+                <!-- IMAGE 1 -->
+                <div class="hash-compare-box">
+                    <h3>Image 1</h3>
+
+                    <div class="input-group">
+                        <label for="compare-image-1-input">Upload First Image</label>
+                        <input
+                            type="file"
+                            id="compare-image-1-input"
+                            name="image1"
+                            accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp,.gif,image/*"
+                            class="file-input-styled"
+                        >
+                    </div>
+
+                    <div class="compare-meta-block">
+                        <span class="meta-label">Filename</span>
+                        <span id="compare-image-1-filename" class="meta-val mono">No image selected</span>
+                    </div>
+
+                    <div class="compare-meta-block">
+                        <span class="hash-label">SHA-256 Hash</span>
+                        <code id="compare-image-1-hash" class="small-hash">—</code>
+                    </div>
+                </div>
+
+
+                <!-- IMAGE 2 -->
+                <div class="hash-compare-box">
+                    <h3>Image 2</h3>
+
+                    <div class="input-group">
+                        <label for="compare-image-2-input">Upload Second Image</label>
+                        <input
+                            type="file"
+                            id="compare-image-2-input"
+                            name="image2"
+                            accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp,.gif,image/*"
+                            class="file-input-styled"
+                        >
+                    </div>
+
+                    <div class="compare-meta-block">
+                        <span class="meta-label">Filename</span>
+                        <span id="compare-image-2-filename" class="meta-val mono">No image selected</span>
+                    </div>
+
+                    <div class="compare-meta-block">
+                        <span class="hash-label">SHA-256 Hash</span>
+                        <code id="compare-image-2-hash" class="small-hash">—</code>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="compare-actions">
+                <button type="button" id="compare-hashes-btn" class="btn btn-primary">
+                    <span id="compare-hashes-spinner" class="spinner hidden"></span>
+                    <span id="compare-hashes-btn-text">Compare Hashes</span>
+                </button>
+            </div>
+
+
+            <!-- COMPARISON MESSAGE / ERROR -->
+            <div id="compare-hashes-message" class="disclaimer-box hidden"
+                 role="status" aria-live="polite">
+            </div>
+
+
+            <!-- COMPARISON RESULT -->
+            <div id="compare-hashes-result" class="compare-result hidden" aria-live="polite">
+
+                <div class="compare-result-head">
+                    <span id="compare-hashes-badge" class="match-badge">—</span>
+                    <span id="compare-hashes-status-text" class="compare-status-text"></span>
+                </div>
+
+                <div class="compare-hashes-grid">
+
+                    <div>
+                        <span class="meta-label">
+                            Image 1 SHA-256 (<span id="compare-result-file1">—</span>)
+                        </span>
+                        <code id="compare-result-hash1" class="mono small-hash">—</code>
+                    </div>
+
+                    <div>
+                        <span class="meta-label">
+                            Image 2 SHA-256 (<span id="compare-result-file2">—</span>)
+                        </span>
+                        <code id="compare-result-hash2" class="mono small-hash">—</code>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- NEW: SAVED HASH HISTORY -->
+        <section id="hash-history-section" class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>SHA-256 Hash History</h2>
+                    <p class="card-subtitle">
+                        View and manage your previously generated image hashes.
+                        History is stored in the local SQLite database.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="clear-hash-history-btn"
+                    class="btn btn-danger-outline"
+                >
+                    Clear All History
+                </button>
+
+            </div>
+
+
+            <!-- HISTORY TABLE -->
+            <div class="table-wrap">
+
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>Filename</th>
+                            <th>File Size</th>
+                            <th>SHA-256 Hash</th>
+                            <th>Generated At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="hash-history-tbody">
+
+                        <tr>
+                            <td colspan="5" class="empty-cell">
+                                Loading hash history...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ANALYSIS RESULTS -->
+        <section id="results-section" class="results-section hidden">
+
+            <div class="results-topbar card">
+
+                <div>
+                    <span class="eyebrow">ANALYSIS COMPLETE</span>
+                    <h2 id="results-heading">Forensic Report Summary</h2>
+                    <p class="card-subtitle" id="results-timestamp">
+                        Analyzed at —
+                    </p>
+                </div>
+
+                <div class="results-topbar-actions">
+                    <button type="button" id="download-report-btn" class="btn btn-primary">
+                        <span id="report-spinner" class="spinner hidden"></span>
+                        <span id="download-report-text">Download Report (PDF)</span>
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="results-grid">
+
+
+                <!-- PRIVACY RISK ANALYZER -->
+                <article class="card risk-card span-2">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Privacy Risk Analyzer</h3>
+                            <p class="card-subtitle">
+                                Deterministic risk evaluation based strictly on extracted metadata fields.
+                            </p>
+                        </div>
+
+                        <span id="risk-level-badge" class="risk-badge risk-low">
+                            LOW
+                        </span>
+
+                    </div>
+
+
+                    <div class="risk-overview">
+                        <div class="risk-score-box">
+
+                            <div class="risk-score-row">
+                                <span class="score-title">Privacy Risk Score</span>
+                                <span class="score-number" id="risk-score-value">0 / 100</span>
+                            </div>
+
+                            <div class="progress-track">
+                                <div class="progress-fill" id="risk-score-bar"
+                                     style="width: 0%;">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="two-col-lists">
+
+                        <div>
+                            <h4 class="sub-heading">Risk Factors Detected</h4>
+                            <ul id="risk-reasons-list" class="detail-list"></ul>
+                        </div>
+
+                        <div>
+                            <h4 class="sub-heading">Privacy Recommendations</h4>
+                            <ul id="risk-recommendations-list" class="detail-list"></ul>
+                        </div>
+
+                    </div>
+
+                    <p class="disclaimer-box" id="risk-disclaimer"></p>
+
+                </article>
+
+
+
+                <!-- BASIC FILE INFORMATION -->
+                <article class="card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Basic File Information</h3>
+                            <p class="card-subtitle">
+                                Verified properties from decoded image headers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <dl class="kv-list">
+
+                        <div class="kv-row">
+                            <dt>Filename</dt>
+                            <dd class="mono" id="basic-filename">—</dd>
+                        </div>
+
+                        <div class="kv-row">
+                            <dt>File Format</dt>
+                            <dd id="basic-format">—</dd>
+                        </div>
+
+                        <div class="kv-row">
+                            <dt>File Size</dt>
+                            <dd id="basic-size">—</dd>
+                        </div>
+
+                        <div class="kv-row">
+                            <dt>Image Width</dt>
+                            <dd id="basic-width">—</dd>
+                        </div>
+
+                        <div class="kv-row">
+                            <dt>Image Height</dt>
+                            <dd id="basic-height">—</dd>
+                        </div>
+
+                        <div class="kv-row">
+                            <dt>Colour Mode</dt>
+                            <dd id="basic-mode">—</dd>
+                        </div>
+
+                    </dl>
+
+                </article>
+
+
+
+                <!-- GPS LOCATION -->
+                <article class="card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>GPS Location Extraction</h3>
+                            <p class="card-subtitle">
+                                Geographic coordinates parsed from EXIF GPS tags.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="gps-warning-banner" class="warning-callout hidden"></div>
+
+                    <dl class="kv-list" id="gps-details-list">
+
+                        <div class="kv-row">
+                            <dt>Latitude</dt>
+                            <dd class="mono" id="gps-lat">GPS Data Not Available</dd>
+                        </div>
+
+                        <div class="kv-row">
+                            <dt>Longitude</dt>
+                            <dd class="mono" id="gps-lon">GPS Data Not Available</dd>
+                        </div>
+
+                        <div class="kv-row">
+                            <dt>Altitude</dt>
+                            <dd id="gps-alt">Not Available</dd>
+                        </div>
+
+                        <div class="kv-row">
+                            <dt>Map Reference</dt>
+                            <dd id="gps-map-cell">
+                                <span id="gps-unavailable" class="muted-text">
+                                    GPS Data Not Available
+                                </span>
+
+                                <a id="gps-maps-link" class="ext-link hidden"
+                                   href="#" target="_blank" rel="noopener noreferrer">
+                                    Open in Google Maps →
+                                </a>
+                            </dd>
+                        </div>
+
+                    </dl>
+
+                </article>
+
+
+
+                <!-- SHA-256 INTEGRITY CHECKER -->
+                <article class="card span-2">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>SHA-256 File Integrity Checker</h3>
+                            <p class="card-subtitle">
+                                Cryptographic fingerprint for byte-level integrity verification.
+                            </p>
+                        </div>
+
+                        <button type="button" id="copy-hash-btn"
+                                class="btn btn-secondary btn-sm">
+                            Copy Hash
+                        </button>
+
+                    </div>
+
+
+                    <div class="hash-display-box">
+                        <span class="hash-label">SHA-256 (64-char Hex)</span>
+                        <code id="sha256-value" class="hash-code">—</code>
+                    </div>
+
+
+                    <p class="info-note">
+                        SHA-256 detects byte-level differences between files:
+                        modifying even a single pixel or metadata byte completely alters the hash.
+
+                        <strong>Important:</strong>
+                        A matching hash confirms identical file content for the compared inputs,
+                        but a hash alone does not prove that an image is authentic or unmodified historically.
+                    </p>
+
+
+                    <!-- HASH COMPARISON -->
+                    <div class="compare-panel">
+
+                        <h4 class="sub-heading">
+                            Compare Against Another File or Hash
+                        </h4>
+
+                        <div class="compare-controls">
+
+                            <div class="input-group">
+                                <label for="compare-hash-input">
+                                    Paste 64-character SHA-256 Hash
+                                </label>
+
+                                <input type="text" id="compare-hash-input"
+                                    class="text-input mono"
+                                    placeholder="Enter SHA-256 hash"
+                                    maxlength="64" autocomplete="off">
+                            </div>
+
+                            <div class="compare-divider">OR</div>
+
+                            <div class="input-group">
+                                <label for="compare-file-input">
+                                    Upload Second Image to Compare
+                                </label>
+
+                                <div class="file-inline-row">
+
+                                    <input type="file" id="compare-file-input"
+                                        accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp,.gif,image/*"
+                                        class="file-input-styled">
+
+                                    <button type="button" id="clear-compare-file-btn"
+                                        class="btn btn-ghost btn-sm hidden">
+                                        Clear
+                                    </button>
+
+                                </div>
+
+                                <span id="compare-file-name" class="muted-small">
+                                    No second image selected
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="compare-actions">
+                            <button type="button" id="compare-hash-btn"
+                                    class="btn btn-secondary">
+
+                                <span id="compare-spinner" class="spinner hidden"></span>
+                                <span>Compare SHA-256</span>
+
+                            </button>
+                        </div>
+
+
+                        <div id="hash-compare-result" class="compare-result hidden">
+
+                            <div class="compare-result-head">
+                                <span id="compare-result-badge" class="match-badge">—</span>
+                                <span id="compare-result-source" class="muted-small"></span>
+                            </div>
+
+                            <p id="compare-result-explanation" class="compare-exp"></p>
+
+                            <div class="compare-hashes-grid">
+
+                                <div>
+                                    <span class="meta-label">Primary SHA-256</span>
+                                    <code id="compare-primary-echo" class="mono small-hash"></code>
+                                </div>
+
+                                <div>
+                                    <span class="meta-label">Compared SHA-256</span>
+                                    <code id="compare-secondary-echo" class="mono small-hash"></code>
+                                </div>
+
+                            </div>
+
+                            <p id="compare-result-disclaimer" class="muted-small"></p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- FORENSIC ANALYSIS -->
+                <article class="card span-2">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Forensic Analysis Indicators</h3>
+                            <p class="card-subtitle">
+                                Automated metadata availability and consistency checks (indicators only).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="forensic-indicators-list" class="forensic-grid"></div>
+
+                    <p id="forensic-note" class="disclaimer-box"></p>
+
+                </article>
+
+
+
+                <!-- ADVANCED EXIF METADATA -->
+                <article class="card span-2">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Advanced EXIF Metadata</h3>
+                            <p class="card-subtitle">
+                                Camera, capture parameters, software, and full EXIF tag breakdown.
+                            </p>
+                        </div>
+
+                        <span id="exif-count-badge" class="pill-info">
+                            0 EXIF Tags
+                        </span>
+
+                    </div>
+
+
+                    <div id="exif-summary-grid" class="exif-summary-grid"></div>
+
+
+                    <div class="other-tags-section">
+
+                        <div class="other-tags-header">
+
+                            <h4 class="sub-heading">
+                                Other Available EXIF & Container Tags
+                                (<span id="other-tags-count">0</span>)
+                            </h4>
+
+                            <input type="search" id="other-tags-search"
+                                class="search-input"
+                                placeholder="Filter tags by name or value...">
+
+                        </div>
+
+
+                        <div class="table-wrap">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Tag Name</th>
+                                        <th>Extracted Value</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="other-tags-tbody">
+
+                                    <tr>
+                                        <td colspan="2" class="empty-cell">
+                                            No additional EXIF tags available.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+
+    <!-- REPORTS VIEW -->
+    <section id="view-reports" class="view-section">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <span class="eyebrow">FORENSIC EXPORTS</span>
+
+                    <h2>Session PDF Forensic Reports</h2>
+
+                    <p class="card-subtitle">
+                        Download structured ReportLab PDF reports for images analyzed during this session.
+                    </p>
+                </div>
+
+                <button type="button" id="reports-goto-analyze"
+                        class="btn btn-primary">
+                    Analyze Another Image
+                </button>
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>Analyzed At</th>
+                            <th>Filename</th>
+                            <th>Format / Dimensions</th>
+                            <th>SHA-256 Digest</th>
+                            <th>Privacy Risk</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reports-tbody">
+
+                        <tr>
+                            <td colspan="6" class="empty-cell">
+                                No images have been analyzed in this session yet.
+                                Upload an image to generate a forensic PDF report.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ABOUT VIEW -->
+    <section id="view-about" class="view-section">
+
+        <div class="about-grid">
+
+            <article class="card">
+
+                <span class="eyebrow">ABOUT METASCAN</span>
+
+                <h2>Digital Image Forensics & Privacy Analyzer</h2>
+
+                <p class="about-text">
+                    MetaScan is a defensive cybersecurity and digital forensics utility
+                    built to inspect raster images for hidden metadata, embedded geolocation,
+                    cryptographic file integrity, and privacy exposure before distribution.
+                </p>
+
+
+                <ul class="detail-list">
+
+                    <li>
+                        <strong>Metadata Extraction:</strong>
+                        Powered by Python Pillow and ExifRead to inspect camera hardware,
+                        capture timestamps, exposure settings, and container tags.
+                    </li>
+
+                    <li>
+                        <strong>Cryptographic Integrity:</strong>
+                        Uses Python hashlib to compute full 64-character SHA-256 digests
+                        and compare byte-level similarity between images or hashes.
+                    </li>
+
+                    <li>
+                        <strong>Privacy Risk Scoring:</strong>
+                        Deterministic 0–100 scoring based strictly on actual metadata fields present.
+                    </li>
+
+                    <li>
+                        <strong>PDF Reporting:</strong>
+                        Uses ReportLab to export structured forensic reports.
+                    </li>
+
+                    <li>
+                        <strong>Hash History:</strong>
+                        Uses SQLite database storage to maintain generated SHA-256 hash records.
+                    </li>
+
+                </ul>
+
+            </article>
+
+
+
+            <article class="card">
+
+                <span class="eyebrow">FORENSIC SCOPE & SECURITY</span>
+
+                <h3>Important Analytical Limitations</h3>
+
+                <ul class="detail-list">
+
+                    <li>
+                        <strong>EXIF Limitations:</strong>
+                        Missing or software-tagged EXIF fields are indicators only.
+                        Metadata can be stripped or edited and cannot conclusively prove authenticity.
+                    </li>
+
+                    <li>
+                        <strong>Hash Scope:</strong>
+                        SHA-256 verifies whether two compared inputs are byte-for-byte identical.
+                        A matching hash does not prove historical origin.
+                    </li>
+
+                    <li>
+                        <strong>Privacy Context:</strong>
+                        Embedded metadata does not automatically make a file unsafe.
+                    </li>
+
+                    <li>
+                        <strong>Secure Handling:</strong>
+                        Uploaded files are capped at 10 MB, verified by binary image decoding,
+                        processed in memory without execution.
+                    </li>
+
+                    <li>
+                        <strong>History Storage:</strong>
+                        Generated hash records are stored in a local SQLite database
+                        and remain available after refreshing the application.
+                    </li>
+
+                </ul>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-inner">
+
+        <span>
+            MetaScan – Digital Image Forensics & Privacy Analyzer
+        </span>
+
+        <span>
+            Indicators & cryptographic hashes are analytical aids;
+            verify critical evidence independently.
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="/script.js"></script>
+
+</body>
+</html>

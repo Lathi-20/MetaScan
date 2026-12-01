@@ -1,0 +1,6 @@
+
+Flask
+Pillow
+ExifRead
+reportlab
+tzdata
