@@ -1,6 +1,21 @@
 
 # MetaScan – Digital Image Forensics & Privacy Analyzer
 
+## Internship Details
+
+ Intern ID : CIS467
+ 
+ Full Name : Lathikka M 
+ 
+ No. of Weeks : 4 weeks
+
+Project Name: Digital Image Metadata Extractor and Privacy Analyzer (MetaScan)
+
+Project Scope:
+
+Develop a Python-based tool to extract and analyze image metadata (EXIF), identify sensitive information such as GPS location data, generate SHA-256 hashes for image integrity verification, compare image hashes, maintain analysis history, and generate PDF reports.
+
+
 ## About the Project
 
 MetaScan is a web-based application developed to analyze digital image files and explore the information stored within them. Images can contain more information than what is visible to the user, such as camera details, date and time, image properties and sometimes GPS location.
